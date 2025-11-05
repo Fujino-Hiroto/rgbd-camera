@@ -1,0 +1,17 @@
+# ROS2 build and install folders
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VSCode or IDE settings
+.vscode/
+.idea/
+
+# Launch output logs
+*.log
+*.db
+*.sqlite3

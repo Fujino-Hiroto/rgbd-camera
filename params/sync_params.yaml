@@ -1,0 +1,7 @@
+/rtabmap/rgbd_sync:
+  ros__parameters:
+    approx_sync: true
+    approx_sync_max_interval: 0.1
+    qos: 2
+    qos_camera_info: 2
+

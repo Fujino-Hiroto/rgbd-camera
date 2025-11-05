@@ -1,0 +1,17 @@
+rtabmap:
+  ros__parameters:
+    frame_id: "base_link"
+    odom_frame_id: "odom"
+    publish_tf: true
+    subscribe_rgbd: true
+    Odom/Strategy: "0"
+    Vis/MinInliers: "5"                # ← 8→5
+    # Vis/FeatureType: "6"               # ← ORB(6) 特徴点抽出の高速版
+    # Vis/CorType: "0"                   # ← コントラストノーマライズなし
+    # Odom/QualityWarningThr: "1"        # ← quality=1でも通す
+    # Odom/ResetCountdown: "0"           # ← 連続失敗でもリセットしない
+    # Vis/MaxFeatures: "1500"            # ← 検出上限を増やす（既定:1000）
+    # Vis/MinDepth: "0.1"                # ← 検出可能な最小距離
+    # Vis/MaxDepth: "2.5"                # ← 室内向けに制限
+    qos: 2
+    qos_camera_info: 2

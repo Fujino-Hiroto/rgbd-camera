@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>my_slam_bringup</name>
+  <version>0.0.1</version>
+  <description>Bringup package for RealSense + RTAB-Map + (future) OctoMap + MoveIt</description>
+
+  <maintainer email="you@example.com">fujino</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Build tools -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Runtime dependencies (nodes we launch) -->
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>rtabmap_slam</exec_depend>
+  <exec_depend>rtabmap_sync</exec_depend>
+  <exec_depend>rtabmap_odom</exec_depend>
+  <exec_depend>rtabmap_viz</exec_depend>
+
+  <!-- launch system -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <!-- (for future) -->
+  <exec_depend>octomap_server</exec_depend>
+  <exec_depend>moveit_ros_move_group</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
