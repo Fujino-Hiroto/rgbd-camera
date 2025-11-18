@@ -19,10 +19,10 @@ def generate_launch_description():
         Node(
             package='realsense2_camera',
             executable='realsense2_camera_node',
-            name='camera',
+            name='rs_camera',
             output='screen',
             parameters=[{
-                'camera_name': 'camera',
+                'camera_name': '',
 
                 'enable_color': True,
                 'enable_depth': True,
@@ -43,9 +43,9 @@ def generate_launch_description():
                 output='screen',
                 namespace='rtabmap',
                 remappings=[
-                    ('rgb/image', '/camera/color/image_raw'),
-                    ('depth/image', '/camera/aligned_depth_to_color/image_raw'),
-                    ('rgb/camera_info', '/camera/color/camera_info'),
+                    ('rgb/image', '/camera/rs_camera/color/image_raw'),
+                    ('depth/image', '/camera/rs_camera/aligned_depth_to_color/image_raw'),
+                    ('rgb/camera_info', '/camera/rs_camera/color/camera_info'),
                 ],
                 parameters=[os.path.join(params_dir, 'sync_params.yaml')],
             ),
