@@ -6,5 +6,5 @@
     subscribe_rgbd: true
     delete_db_on_start: true
     qos: 0
-    qos_camera_info: 0
+    qos_camera_info: 0git
 

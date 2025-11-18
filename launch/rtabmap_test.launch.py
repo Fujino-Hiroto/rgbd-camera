@@ -21,12 +21,18 @@ def generate_launch_description():
             executable='realsense2_camera_node',
             name='camera',
             output='screen',
+            remappings=[
+                    ('/camera/camera/color/image_raw', '/camera/color/image_raw'),
+                    ('/camera/camera/color/camera_info', '/camera/color/camera_info'),
+                    ('/camera/camera/aligned_depth_to_color/image_raw',
+                    '/camera/aligned_depth_to_color/image_raw'),
+                ],
             parameters=[{
                 'enable_color': True,
                 'enable_depth': True,
 
                 # 初期は align_depth OFF（後でONにできる）
-                'align_depth.enable': False,
+                'align_depth.enable': True,
 
                 # 安定していた default profile を使用
                 'depth_module.depth_profile': '640x480x30',
@@ -51,7 +57,7 @@ def generate_launch_description():
                 namespace='rtabmap',
                 remappings=[
                     ('rgb/image', '/camera/color/image_raw'),
-                    ('depth/image', '/camera/depth/image_rect_raw'),
+                    ('depth/image', '/camera/aligned_depth_to_color/image_raw'),
                     ('rgb/camera_info', '/camera/color/camera_info'),
                 ],
                 parameters=[os.path.join(params_dir, 'sync_params.yaml')],
