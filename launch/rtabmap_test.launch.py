@@ -21,27 +21,14 @@ def generate_launch_description():
             executable='realsense2_camera_node',
             name='camera',
             output='screen',
-            remappings=[
-                    ('/camera/camera/color/image_raw', '/camera/color/image_raw'),
-                    ('/camera/camera/color/camera_info', '/camera/color/camera_info'),
-                    ('/camera/camera/aligned_depth_to_color/image_raw',
-                    '/camera/aligned_depth_to_color/image_raw'),
-                ],
             parameters=[{
+                'camera_name': 'camera',
+
                 'enable_color': True,
                 'enable_depth': True,
-
-                # 初期は align_depth OFF（後でONにできる）
                 'align_depth.enable': True,
-
-                # 安定していた default profile を使用
                 'depth_module.depth_profile': '640x480x30',
                 'rgb_camera.color_profile': '640x480x30',
-
-                # QoS はデフォルトで良い。まずは全部OFF
-                # 'color_qos': 'SENSOR_DATA',
-                # 'depth_qos': 'SENSOR_DATA',
-                # 'camera_info_qos': 'SENSOR_DATA',
             }]
         ),
 
@@ -85,26 +72,6 @@ def generate_launch_description():
                     {'subscribe_rgbd': True},
                 ],
             ),
-
-            # --- rtabmap_viz（後でON） ---
-            # Node(
-            #     condition=IfCondition(use_viz),
-            #     package='rtabmap_viz',
-            #     executable='rtabmap_viz',
-            #     name='rtabmap_viz',
-            #     output='screen',
-            #     namespace='rtabmap',
-            #     parameters=[{'subscribe_rgbd': True}],
-            # ),
-
-            # --- RViz（初期化時はOFF） ---
-            # Node(
-            #     package='rviz2',
-            #     executable='rviz2',
-            #     name='rviz2',
-            #     output='screen',
-            #     arguments=['-d', os.path.join(pkg_share, 'config', 'rtabmap_slam.rviz')],
-            # ),
 
             # --- Static TF ---
             Node(
