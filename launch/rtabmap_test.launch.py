@@ -22,13 +22,21 @@ def generate_launch_description():
             name='rs_camera',
             output='screen',
             parameters=[{
-                'camera_name': '',
+                'camera_name': 'rs_camera',
 
                 'enable_color': True,
                 'enable_depth': True,
+                'enable_sync': True,
+                'enable_rgbd': True,
                 'align_depth.enable': True,
+                'enable_tf': True,
+
+
                 'depth_module.depth_profile': '640x480x30',
                 'rgb_camera.color_profile': '640x480x30',
+                'enable_infra1': False,
+                'enable_infra2': False,
+
             }]
         ),
 
@@ -82,7 +90,7 @@ def generate_launch_description():
                 arguments=[
                     '0', '0', '0',  # xyz
                     '0', '0', '0',  # rpy
-                    'base_link', 'camera_link'
+                    'base_link', 'rs_camera_link'
                 ],
             ),
         ]),

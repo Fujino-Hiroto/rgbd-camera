@@ -1,10 +1,9 @@
-# params/rtabmap_params.yaml
-
 /rtabmap/rtabmap:
   ros__parameters:
     frame_id: "base_link"
     subscribe_rgbd: true
     delete_db_on_start: true
-    qos: 0
-    qos_camera_info: 0
 
+    # QoS の適正化
+    qos: 2              # SensorData
+    qos_camera_info: 2  # SensorData
