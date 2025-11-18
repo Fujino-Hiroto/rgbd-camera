@@ -1,11 +1,10 @@
 # params/rtabmap_params.yaml
+
 /rtabmap/rtabmap:
   ros__parameters:
     frame_id: "base_link"
     subscribe_rgbd: true
     delete_db_on_start: true
-    RGBD/NeighborLinkRefining: "true"   # ← 文字列に！
-    Grid/CellSize: "0.02"
-    qos: 2
-    qos_camera_info: 2
+    qos: 0
+    qos_camera_info: 0
 
