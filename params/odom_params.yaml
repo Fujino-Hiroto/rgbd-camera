@@ -3,7 +3,9 @@
   ros__parameters:
     frame_id: "base_link"
     odom_frame_id: "odom"
-    publish_tf: false
+    publish_tf: true
     subscribe_rgbd: true
-    qos: 0
-    qos_camera_info: 0
+    approx_sync: true
+    approx_sync_max_interval: 0.01
+    qos: 2
+    qos_camera_info: 2

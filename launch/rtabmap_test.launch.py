@@ -15,7 +15,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('viz', default_value='false'),
 
-        # === RealSense settings（最小構成） ===============================
+        # === RealSense settings ===============================
         Node(
             package='realsense2_camera',
             executable='realsense2_camera_node',
@@ -31,19 +31,41 @@ def generate_launch_description():
                 'align_depth.enable': True,
                 'enable_tf': True,
 
+                # 'depth_module.emitter_enabled': 1,
+                # 'depth_module.exposure': 8500,
+                # 'depth_module.gain': 16,
+                # 'rgb_camera.auto_exposure_priority': 0,
 
                 'depth_module.depth_profile': '640x480x30',
                 'rgb_camera.color_profile': '640x480x30',
                 'enable_infra1': False,
                 'enable_infra2': False,
-
             }]
         ),
 
-        # === RTAB-Map stack（最小構成） ============================
-        GroupAction(actions=[
+        # === Static TF (RealSense → base_link) =================
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='static_tf_pub_base_to_cam',
+            output='screen',
+            arguments=[
+                '0', '0', '0',   # xyz
+                '0', '0', '0',   # rpy
+                'base_link', 'rs_camera_link'
+            ],
+        ),
 
-            # --- RGBD同期ノード ---
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='static_tf_pub_odom_to_base',
+            arguments=['0', '0', '0', '0', '0', '0', 'odom', 'base_link']
+        ),
+
+
+        # === RTAB-Map stack ====================================
+        GroupAction(actions=[
             Node(
                 package='rtabmap_sync',
                 executable='rgbd_sync',
@@ -58,7 +80,6 @@ def generate_launch_description():
                 parameters=[os.path.join(params_dir, 'sync_params.yaml')],
             ),
 
-            # --- Odometry ---
             Node(
                 package='rtabmap_odom',
                 executable='rgbd_odometry',
@@ -68,7 +89,6 @@ def generate_launch_description():
                 parameters=[os.path.join(params_dir, 'odom_params.yaml')],
             ),
 
-            # --- SLAM core ---
             Node(
                 package='rtabmap_slam',
                 executable='rtabmap',
@@ -80,18 +100,22 @@ def generate_launch_description():
                     {'subscribe_rgbd': True},
                 ],
             ),
-
-            # --- Static TF ---
-            Node(
-                package='tf2_ros',
-                executable='static_transform_publisher',
-                name='static_tf_pub_base_to_cam',
-                output='screen',
-                arguments=[
-                    '0', '0', '0',  # xyz
-                    '0', '0', '0',  # rpy
-                    'base_link', 'rs_camera_link'
-                ],
-            ),
         ]),
+
+        # === RTAB-Map Visualization ============================
+        Node(
+            package='rtabmap_viz',
+            executable='rtabmap_viz',
+            name='rtabmap_viz',
+            output='screen',
+            parameters=[
+                {'subscribe_rgbd': True},
+                {'queue_size': 10},
+            ],
+            remappings=[
+                ('rgbd_image', '/rtabmap/rgbd_image'),
+                ('odom', '/rtabmap/odom'),
+            ],
+            condition=IfCondition(use_viz),
+        ),
     ])

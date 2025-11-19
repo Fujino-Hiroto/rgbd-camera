@@ -1,6 +1,6 @@
 /rtabmap/rgbd_sync:
   ros__parameters:
     approx_sync: true
-    approx_sync_max_interval: 0.0   # デフォルトに近い
-    qos: 0                          # ＝ DEFAULT
-    qos_camera_info: 0
+    approx_sync_max_interval: 0.01   # デフォルトに近い
+    qos: 2                          # ＝ DEFAULT
+    qos_camera_info: 2
